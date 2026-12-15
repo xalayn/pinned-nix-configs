@@ -1,6 +1,15 @@
 {
   description = "Common flake to unify nixpkgs for system + home";
 
+  # The CUDA binary cache (system-config/modules/cuda.nix explains why), here
+  # so building this flake uses it even before the system's nix.conf has it.
+  # Nix asks once whether to allow these settings: answer y, then y again to
+  # trust them permanently (stored per user; nixos-rebuild runs as root).
+  nixConfig = {
+    extra-substituters = [ "https://cache.nixos-cuda.org" ];
+    extra-trusted-public-keys = [ "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=" ];
+  };
+
   inputs = {
     # Include the git submodules (system-config, home-config) in this flake's source
     self.submodules = true;
